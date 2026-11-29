@@ -1,0 +1,414 @@
+{
+ "almond": {
+  "fdc": "170567",
+  "desc": "Nuts, almonds"
+ },
+ "apple": {
+  "fdc": "171688",
+  "desc": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)"
+ },
+ "banana": {
+  "fdc": "173944",
+  "desc": "Bananas, raw"
+ },
+ "beef": {
+  "fdc": "168667",
+  "desc": "Beef, chuck, arm pot roast, separable lean and fat, trimmed to 1/8\" fat, all grades, cooked, braised"
+ },
+ "beef_ground": {
+  "fdc": "174032",
+  "desc": "Beef, ground, 85% lean meat / 15% fat, patty, cooked, broiled"
+ },
+ "bulgur": {
+  "fdc": "170287",
+  "desc": "Bulgur, cooked"
+ },
+ "butter": {
+  "fdc": "173410",
+  "desc": "Butter, salted"
+ },
+ "cabbage": {
+  "fdc": "169976",
+  "desc": "Cabbage, cooked, boiled, drained, without salt"
+ },
+ "carrot": {
+  "fdc": "170394",
+  "desc": "Carrots, cooked, boiled, drained, without salt"
+ },
+ "chicken": {
+  "fdc": "171450",
+  "desc": "Chicken, broilers or fryers, meat and skin, cooked, roasted"
+ },
+ "chicken_breast": {
+  "fdc": "171477",
+  "desc": "Chicken, broilers or fryers, breast, meat only, cooked, roasted"
+ },
+ "chicken_fried": {
+  "fdc": "173611",
+  "desc": "Chicken, broilers or fryers, drumstick, meat and skin, cooked, fried, flour"
+ },
+ "chickpea": {
+  "fdc": "173757",
+  "desc": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt"
+ },
+ "chips": {
+  "fdc": "169677",
+  "desc": "Snacks, potato chips, plain, salted"
+ },
+ "coconut": {
+  "fdc": "170170",
+  "desc": "Nuts, coconut meat, dried (desiccated), not sweetened"
+ },
+ "coffee": {
+  "fdc": "171890",
+  "desc": "Beverages, coffee, brewed, prepared with tap water"
+ },
+ "cola": {
+  "fdc": "174851",
+  "desc": "Beverages, carbonated, cola, without caffeine"
+ },
+ "corn": {
+  "fdc": "169999",
+  "desc": "Corn, sweet, yellow, cooked, boiled, drained, without salt"
+ },
+ "cornflakes": {
+  "fdc": "174648",
+  "desc": "Cereals ready-to-eat, RALSTON Corn Flakes"
+ },
+ "cornstarch": {
+  "fdc": "169698",
+  "desc": "Cornstarch"
+ },
+ "cottage": {
+  "fdc": "172179",
+  "desc": "Cheese, cottage, creamed, large or small curd"
+ },
+ "cream": {
+  "fdc": "170859",
+  "desc": "Cream, fluid, heavy whipping"
+ },
+ "creamcheese": {
+  "fdc": "173418",
+  "desc": "Cheese, cream"
+ },
+ "cucumber": {
+  "fdc": "168409",
+  "desc": "Cucumber, with peel, raw"
+ },
+ "dates": {
+  "fdc": "168191",
+  "desc": "Dates, medjool"
+ },
+ "duck": {
+  "fdc": "172409",
+  "desc": "Duck, domesticated, meat and skin, cooked, roasted"
+ },
+ "egg_boiled": {
+  "fdc": "173424",
+  "desc": "Egg, whole, cooked, hard-boiled"
+ },
+ "egg_fried": {
+  "fdc": "173423",
+  "desc": "Egg, whole, cooked, fried"
+ },
+ "egg_raw": {
+  "fdc": "171287",
+  "desc": "Egg, whole, raw, fresh"
+ },
+ "eggplant": {
+  "fdc": "169229",
+  "desc": "Eggplant, cooked, boiled, drained, without salt"
+ },
+ "falafel": {
+  "fdc": "172455",
+  "desc": "Falafel, home-prepared"
+ },
+ "fava": {
+  "fdc": "173753",
+  "desc": "Broadbeans (fava beans), mature seeds, cooked, boiled, without salt"
+ },
+ "feta": {
+  "fdc": "173420",
+  "desc": "Cheese, feta"
+ },
+ "fig": {
+  "fdc": "173021",
+  "desc": "Figs, raw"
+ },
+ "flour": {
+  "fdc": "168894",
+  "desc": "Wheat flour, white, all-purpose, enriched, bleached"
+ },
+ "fries": {
+  "fdc": "169264",
+  "desc": "Potatoes, french fried, all types, salt added in processing, frozen, home-prepared, oven heated"
+ },
+ "ghee": {
+  "fdc": "173412",
+  "desc": "Butter oil, anhydrous"
+ },
+ "grapeleaf": {
+  "fdc": "169393",
+  "desc": "Grape leaves, canned"
+ },
+ "grapes": {
+  "fdc": "174683",
+  "desc": "Grapes, red or green (European type, such as Thompson seedless), raw"
+ },
+ "greenbean": {
+  "fdc": "169141",
+  "desc": "Beans, snap, green, cooked, boiled, drained, without salt"
+ },
+ "guava": {
+  "fdc": "173044",
+  "desc": "Guavas, common, raw"
+ },
+ "halawa": {
+  "fdc": "167996",
+  "desc": "Candies, halavah, plain"
+ },
+ "honey": {
+  "fdc": "169640",
+  "desc": "Honey"
+ },
+ "hummus": {
+  "fdc": "174289",
+  "desc": "Hummus, commercial"
+ },
+ "icecream": {
+  "fdc": "167575",
+  "desc": "Ice creams, vanilla"
+ },
+ "lamb": {
+  "fdc": "174312",
+  "desc": "Lamb, leg, whole (shank and sirloin), separable lean and fat, trimmed to 1/4\" fat, choice, cooked, roasted"
+ },
+ "lemon": {
+  "fdc": "167747",
+  "desc": "Lemon juice, raw"
+ },
+ "lentil": {
+  "fdc": "172421",
+  "desc": "Lentils, mature seeds, cooked, boiled, without salt"
+ },
+ "lettuce": {
+  "fdc": "169247",
+  "desc": "Lettuce, cos or romaine, raw"
+ },
+ "liver": {
+  "fdc": "168626",
+  "desc": "Beef, variety meats and by-products, liver, cooked, braised"
+ },
+ "mango": {
+  "fdc": "169910",
+  "desc": "Mangos, raw"
+ },
+ "mayo": {
+  "fdc": "171009",
+  "desc": "Salad dressing, mayonnaise, regular"
+ },
+ "milk": {
+  "fdc": "172217",
+  "desc": "Milk, whole, 3.25% milkfat, without added vitamin A and vitamin D"
+ },
+ "molasses": {
+  "fdc": "168820",
+  "desc": "Molasses"
+ },
+ "molokhia": {
+  "fdc": "168420",
+  "desc": "Jute, potherb, cooked, boiled, drained, without salt"
+ },
+ "mozzarella": {
+  "fdc": "170845",
+  "desc": "Cheese, mozzarella, whole milk"
+ },
+ "mullet": {
+  "fdc": "175124",
+  "desc": "Fish, mullet, striped, cooked, dry heat"
+ },
+ "oats": {
+  "fdc": "173905",
+  "desc": "Cereals, oats, regular and quick, unenriched, cooked with water (includes boiling and microwaving), without salt"
+ },
+ "oil": {
+  "fdc": "172370",
+  "desc": "Oil, vegetable, soybean, refined"
+ },
+ "okra": {
+  "fdc": "169261",
+  "desc": "Okra, cooked, boiled, drained, without salt"
+ },
+ "olive": {
+  "fdc": "169094",
+  "desc": "Olives, ripe, canned (small-extra large)"
+ },
+ "olive_oil": {
+  "fdc": "171413",
+  "desc": "Oil, olive, salad or cooking"
+ },
+ "onion": {
+  "fdc": "170000",
+  "desc": "Onions, raw"
+ },
+ "orange": {
+  "fdc": "169097",
+  "desc": "Oranges, raw, all commercial varieties"
+ },
+ "orange_juice": {
+  "fdc": "169098",
+  "desc": "Orange juice, raw (Includes foods for USDA's Food Distribution Program)"
+ },
+ "parsley": {
+  "fdc": "170416",
+  "desc": "Parsley, fresh"
+ },
+ "pasta": {
+  "fdc": "169737",
+  "desc": "Pasta, cooked, enriched, without added salt"
+ },
+ "peanut": {
+  "fdc": "172430",
+  "desc": "Peanuts, all types, raw"
+ },
+ "peas": {
+  "fdc": "170420",
+  "desc": "Peas, green, cooked, boiled, drained, without salt"
+ },
+ "pepper": {
+  "fdc": "170427",
+  "desc": "Peppers, sweet, green, raw"
+ },
+ "phyllo": {
+  "fdc": "172791",
+  "desc": "Phyllo dough"
+ },
+ "pickle": {
+  "fdc": "168558",
+  "desc": "Pickles, cucumber, dill or kosher dill"
+ },
+ "pigeon": {
+  "fdc": "169905",
+  "desc": "Dove, cooked (includes squab)"
+ },
+ "pistachio": {
+  "fdc": "170184",
+  "desc": "Nuts, pistachio nuts, raw"
+ },
+ "pita_wheat": {
+  "fdc": "174916",
+  "desc": "Bread, pita, whole-wheat"
+ },
+ "pita_white": {
+  "fdc": "174915",
+  "desc": "Bread, pita, white, enriched"
+ },
+ "pomegranate": {
+  "fdc": "169134",
+  "desc": "Pomegranates, raw"
+ },
+ "potato": {
+  "fdc": "170440",
+  "desc": "Potatoes, boiled, cooked without skin, flesh, without salt"
+ },
+ "rabbit": {
+  "fdc": "172522",
+  "desc": "Game meat, rabbit, domesticated, composite of cuts, cooked, roasted"
+ },
+ "raisin": {
+  "fdc": "168165",
+  "desc": "Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)"
+ },
+ "rice": {
+  "fdc": "168880",
+  "desc": "Rice, white, medium-grain, enriched, cooked"
+ },
+ "roll": {
+  "fdc": "172796",
+  "desc": "Rolls, hamburger or hotdog, plain"
+ },
+ "romano": {
+  "fdc": "171249",
+  "desc": "Cheese, romano"
+ },
+ "sardine": {
+  "fdc": "175139",
+  "desc": "Fish, sardine, Atlantic, canned in oil, drained solids with bone"
+ },
+ "semolina": {
+  "fdc": "169715",
+  "desc": "Semolina, enriched"
+ },
+ "shrimp": {
+  "fdc": "171971",
+  "desc": "Crustaceans, shrimp, mixed species, cooked, moist heat (may contain additives to retain moisture)"
+ },
+ "squid": {
+  "fdc": "171982",
+  "desc": "Mollusks, squid, mixed species, cooked, fried"
+ },
+ "strawberry": {
+  "fdc": "167762",
+  "desc": "Strawberries, raw"
+ },
+ "sugar": {
+  "fdc": "169655",
+  "desc": "Sugars, granulated"
+ },
+ "sweetpotato": {
+  "fdc": "168483",
+  "desc": "Sweet potato, cooked, baked in skin, flesh, without salt"
+ },
+ "tahini": {
+  "fdc": "170189",
+  "desc": "Seeds, sesame butter, tahini, from roasted and toasted kernels (most common type)"
+ },
+ "tea": {
+  "fdc": "173227",
+  "desc": "Beverages, tea, black, brewed, prepared with tap water"
+ },
+ "tilapia": {
+  "fdc": "175177",
+  "desc": "Fish, tilapia, cooked, dry heat"
+ },
+ "toast": {
+  "fdc": "174924",
+  "desc": "Bread, white, commercially prepared (includes soft bread crumbs)"
+ },
+ "tomato": {
+  "fdc": "170457",
+  "desc": "Tomatoes, red, ripe, raw, year round average"
+ },
+ "tomato_sauce": {
+  "fdc": "170054",
+  "desc": "Tomato products, canned, sauce"
+ },
+ "tuna": {
+  "fdc": "173709",
+  "desc": "Fish, tuna, light, canned in water, drained solids (includes foods for USDA's Food Distribution Program)"
+ },
+ "turkey": {
+  "fdc": "171492",
+  "desc": "Turkey, all classes, breast, meat and skin, cooked, roasted"
+ },
+ "walnut": {
+  "fdc": "170187",
+  "desc": "Nuts, walnuts, english"
+ },
+ "watermelon": {
+  "fdc": "167765",
+  "desc": "Watermelon, raw"
+ },
+ "whitebean": {
+  "fdc": "175203",
+  "desc": "Beans, white, mature seeds, cooked, boiled, without salt"
+ },
+ "yogurt": {
+  "fdc": "171284",
+  "desc": "Yogurt, plain, whole milk"
+ },
+ "zucchini": {
+  "fdc": "169292",
+  "desc": "Squash, summer, zucchini, includes skin, cooked, boiled, drained, without salt"
+ }
+}
