@@ -54,3 +54,10 @@ label.sw{display:flex;align-items:center;gap:8px}label.sw input{width:20px;heigh
 #toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%) translateY(20px);background:#10231f;color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:30;max-width:90vw;text-align:center}#toast.show{opacity:1;transform:translateX(-50%)}
 nav button{font-size:11px}
 .vrow select{width:100%}.vrow .n{min-width:0}
+
+/* ---- f4 ---- */
+.ramhero{background:linear-gradient(135deg,#0f3d3a,#115e59 60%,#134e4a);color:#fff;position:relative;overflow:hidden;border:0}
+.ramhero .small{color:#b6e4dd}.ramhero .moon{position:absolute;top:8px;inset-inline-end:14px;font-size:44px;opacity:.25}
+.ramc{font-variant-numeric:tabular-nums;letter-spacing:1px;margin:4px 0 6px}
+.fbar{height:8px;border-radius:6px;background:rgba(255,255,255,.2);margin-top:8px;overflow:hidden}.fbar i{display:block;height:100%;background:#facc15;border-radius:6px;transition:width .6s}
+.ramchip{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#0f3d3a,#115e59);color:#fff;border:0;cursor:pointer}.ramchip .small{color:#b6e4dd;margin-inline-start:auto}
