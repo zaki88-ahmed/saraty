@@ -82,7 +82,7 @@ function vWeight(){const w=[...S.weights].sort((a,b)=>a.d<b.d?-1:1);const cur=w.
  if(w.length){const ch=cur-st;h+=`<div class="card"><div class="stats" style="margin:0"><div><b>${fmt(st)}</b><span class="small">البداية</span></div><div><b>${fmt(cur)}</b><span class="small">دلوقتي</span></div><div><b dir="ltr" style="color:${ch<0?'#0f766e':ch>0?'#dc2626':'inherit'}">${ch>0?'+':ch<0?'−':''}${fmt(Math.abs(ch))}</b><span class="small">التغيير (كجم)</span></div></div></div>`;
   h+=`<div class="card">${chart(w)}</div><h2>السجل</h2><div class="card">`+[...w].reverse().map(e=>`<div class="it"><div class="n">${dateLabel(e.d)}</div><div class="k">${fmt(e.v)} كجم</div><button class="x" data-wd="${e.d}">✕</button></div>`).join('')+`</div>`}
  else h+=`<div class="empty">سجّل أول وزن عشان الرسم يبدأ.</div>`;
- $('#app').innerHTML=h;bindW();$('#wa').onclick=()=>{const v=parseFloat($('#wv').value);if(!(v>20&&v<400)){alert('اكتب وزن صحيح بالكيلو (من ٢٠ لـ ٤٠٠)');return}
+ $('#app').innerHTML=h;bindW();$('#wa').onclick=()=>{const v=parseFloat($('#wv').value);if(!(v>=10&&v<=400)){alert('اكتب وزن صحيح بالكيلو (من ١٠ لـ ٤٠٠)');return}
   S.weights=S.weights.filter(e=>e.d!==today());S.weights.push({d:today(),v:Math.round(v*10)/10});save();vWeight()};
  document.querySelectorAll('[data-wd]').forEach(b=>b.onclick=()=>{S.weights=S.weights.filter(e=>e.d!==b.dataset.wd);save();vWeight()})}
 function suggest(p){if(!p||!p.w||!p.h||!p.a)return null;const bmr=10*p.w+6.25*p.h-5*p.a+(p.sex==='m'?5:-161);const tdee=bmr*p.act;
@@ -100,8 +100,8 @@ function vSet(){const p=S.profile||{sex:'m',a:'',h:'',w:'',act:1.375,goal:'lose'
  <div class="msg warn">التطبيق ده للتوعية بس وماهوش بديل عن الدكتور أو أخصائي التغذية. لو عندك سكر أو ضغط أو حامل أو بتتعالج من حاجة، استشير دكتور قبل أي دايت.</div><p class="small" style="text-align:center">سعراتي ١٫٠</p>`;
  $('#bkp').onclick=()=>{state.tab='more';state.sub='backup';render()};
  $('#gsv').onclick=()=>{S.goal=Math.max(0,Math.round(+$('#g').value||0));save();state.tab='day';render()};
- $('#pcb').onclick=()=>{const q={sex:$('#ps').value,a:+$('#pa').value,h:+$('#ph').value,w:+$('#pw').value,act:+$('#pc').value,goal:$('#pg').value};const okp=q.a>=10&&q.a<=120&&q.h>=100&&q.h<=250&&q.w>=20&&q.w<=400;if(okp){S.profile=q;save()}const s=okp?suggest(q):null;
-  $('#pr').innerHTML=s?`<div class="msg">حرقك اليومي حوالي <b>${nu(s.tdee)}</b> سعرة. الهدف المقترح <b>${nu(s.goal)}</b> سعرة.</div><button class="btn sm" id="us">استخدم الهدف ده</button>`:`<div class="msg bad">كمّل السن والطول والوزن. العمر من ١٠ لـ ١٢٠، الطول من ١٠٠ لـ ٢٥٠ سم، الوزن من ٢٠ لـ ٤٠٠ كجم.</div>`;
+ $('#pcb').onclick=()=>{const q={sex:$('#ps').value,a:+$('#pa').value,h:+$('#ph').value,w:+$('#pw').value,act:+$('#pc').value,goal:$('#pg').value};const okp=q.a>=5&&q.a<=120&&q.h>=50&&q.h<=280&&q.w>=10&&q.w<=400;if(okp){S.profile=q;save()}const s=okp?suggest(q):null;
+  $('#pr').innerHTML=s?`<div class="msg">حرقك اليومي حوالي <b>${nu(s.tdee)}</b> سعرة. الهدف المقترح <b>${nu(s.goal)}</b> سعرة.</div><button class="btn sm" id="us">استخدم الهدف ده</button>`:`<div class="msg bad">كمّل السن والطول والوزن. العمر من ٥ لـ ١٢٠، الطول من ٥٠ لـ ٢٨٠ سم، الوزن من ١٠ لـ ٤٠٠ كجم.</div>`;
   const u=$('#us');if(u)u.onclick=()=>{S.goal=s.goal;save();state.tab='day';render()}};
  $('#ex').onclick=exportFile;
  $('#rs').onclick=()=>{if(confirm('هتمسح كل بياناتك ومش هتقدر ترجّعها إلا من نسخة احتياطية. متأكد؟')){localStorage.removeItem(KEY);S=load();state.tab='day';render()}}}
