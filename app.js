@@ -68,7 +68,7 @@ function pick(id){const f=byId(id);let q=1;const sh=$('#sheet');sh.hidden=false;
  <div class="mm"><div><b>${nu(Math.round(f.k*q))}</b><span class="small">سعرة</span></div><div><b>${fmt(f.p*q)}</b><span class="small">بروتين</span></div><div><b>${fmt(f.cb*q)}</b><span class="small">كارب</span></div><div><b>${fmt(f.f*q)}</b><span class="small">دهون</span></div></div>
  <button class="btn" id="ok">أضف في ${MEALS.find(m=>m[0]===state.meal)[1]}</button></div>`;
  $('#cl').onclick=()=>sh.hidden=true;$('#mn').onclick=()=>{q=Math.max(.5,q-.5);draw()};$('#pl').onclick=()=>{q=Math.min(20,q+.5);draw()};
- $('#ok').onclick=()=>{(S.log[state.date]=S.log[state.date]||[]).push({id:f.id,n:f.n,s:f.s,k:f.k,p:f.p,cb:f.cb,f:f.f,q,m:state.meal});S.recent=[f.id,...S.recent.filter(x=>x!==f.id)].slice(0,12);save();sh.hidden=true;state.tab='day';state.q='';render()}};
+ $('#ok').onclick=()=>{(S.log[state.date]=S.log[state.date]||[]).push({id:f.id,n:f.n,s:f.s,k:f.k,p:f.p,cb:f.cb,f:f.f,q,m:state.meal,t:Date.now()});S.recent=[f.id,...S.recent.filter(x=>x!==f.id)].slice(0,12);save();sh.hidden=true;state.tab='day';state.q='';render()}};
  draw()}
 function customSheet(){const sh=$('#sheet');sh.hidden=false;sh.innerHTML=`<div class="in"><div class="row"><h2 style="margin:0;color:inherit;font-size:20px">أكلة من عندك</h2><button class="x" id="cl">✕</button></div>
  <label class="f">الاسم</label><input id="cn"><label class="f">الحصة (مثال: طبق، قطعة)</label><input id="cs" value="حصة">
