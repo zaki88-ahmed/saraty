@@ -61,3 +61,4 @@ nav button{font-size:11px}
 .ramc{font-variant-numeric:tabular-nums;letter-spacing:1px;margin:4px 0 6px}
 .fbar{height:8px;border-radius:6px;background:rgba(255,255,255,.2);margin-top:8px;overflow:hidden}.fbar i{display:block;height:100%;background:#facc15;border-radius:6px;transition:width .6s}
 .ramchip{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#0f3d3a,#115e59);color:#fff;border:0;cursor:pointer}.ramchip .small{color:#b6e4dd;margin-inline-start:auto}
+.ffring{display:flex;justify-content:center;margin-bottom:6px}.fastchip{display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:12px 14px}
