@@ -76,3 +76,5 @@ nav button{font-size:11px}
 @media(prefers-reduced-motion:reduce){.chrow{animation:none}}
 .nudge{border-inline-start:4px solid #f59e0b;animation:dIn .3s ease both}
 @media(prefers-reduced-motion:reduce){.nudge{animation:none}}
+.mrow{align-items:center;margin-top:6px}.mb{background:none;border:0;font-size:24px;padding:4px 6px;border-radius:12px;opacity:.55;cursor:pointer;transition:transform .15s,opacity .15s}.mb.on{opacity:1;background:var(--okb);transform:scale(1.15)}.mb.mpop{animation:dPop .3s ease}
+@media(prefers-reduced-motion:reduce){.mb,.mb.mpop{transition:none;animation:none}}
