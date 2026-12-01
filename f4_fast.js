@@ -2,7 +2,9 @@
 /* Saraty f4: intermittent fasting timer (manual or scheduled window), tied to the food log. All on-device. */
 (function(){
 const PLANS=[['14:10',14],['16:8',16],['18:6',18],['20:4',20],['omad',23],['custom',0]];
-function FS(){S.fast=Object.assign({mode:'off',plan:'16:8',custom:16,ws:'12:00',cur:null,hist:[],rem:false},S.fast||{});return S.fast}
+function FS(){const f=S.fast=Object.assign({mode:'off',plan:'16:8',custom:16,ws:'12:00',cur:null,hist:[],rem:false},(S.fast&&typeof S.fast==='object'&&!Array.isArray(S.fast))?S.fast:{});
+ if(!['off','manual','sched'].includes(f.mode))f.mode='off';if(!PLANS.some(p=>p[0]===f.plan))f.plan='16:8';f.custom=Math.max(8,Math.min(24,+f.custom||16));if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(String(f.ws)))f.ws='12:00';
+ if(f.cur&&!(typeof f.cur==='object'&&isFinite(f.cur.s)))f.cur=null;if(!Array.isArray(f.hist))f.hist=[];f.rem=!!f.rem;return f}
 const gh=()=>{const f=FS();if(f.plan==='custom')return Math.max(8,Math.min(24,+f.custom||16));return(PLANS.find(p=>p[0]===f.plan)||PLANS[1])[1]};
 const H=36e5;
 const tmS=ts=>new Date(ts).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'});
