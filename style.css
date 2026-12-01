@@ -82,3 +82,37 @@ nav button{font-size:11px}
 @media(prefers-reduced-motion:reduce){.flexc{animation:none}}
 .hg{margin:16px 4px 6px;font-size:15px;color:var(--mut,#64748b)}.hd summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-items:center}.hd summary::-webkit-details-marker{display:none}.hd summary::after{content:'›';margin-inline-start:auto;transition:transform .2s}.hd[open] summary::after{transform:rotate(90deg)}.hd p{margin:8px 0;line-height:1.7}.hd[open]{animation:dIn .25s ease both}
 @media(prefers-reduced-motion:reduce){.hd[open],.hd summary::after{animation:none;transition:none}}
+/* ===== design refresh (1.5): softer surfaces, depth, motion. All animation is off under prefers-reduced-motion ===== */
+:root{--sh:0 1px 2px rgba(16,35,31,.05),0 8px 24px -10px rgba(16,35,31,.16);--gr:linear-gradient(135deg,#0f766e,#14b8a6)}
+body{background:radial-gradient(1200px 500px at 85% -10%,rgba(20,184,166,.10),transparent 60%),radial-gradient(900px 400px at -10% 0,rgba(15,118,110,.06),transparent 55%),var(--bg);background-attachment:fixed}
+.card{border-radius:22px;box-shadow:var(--sh);border-color:transparent;transition:transform .18s ease,box-shadow .18s ease}
+.btn{background:var(--gr);box-shadow:0 6px 16px -6px rgba(15,118,110,.55);transition:transform .12s ease,box-shadow .18s ease,filter .18s}
+.btn:active{transform:scale(.97);filter:brightness(.95)}.btn.ghost,.btn.red{box-shadow:none;background:var(--c)}
+.chip{transition:transform .12s ease,background .18s,color .18s,box-shadow .18s}.chip:active{transform:scale(.95)}.chip.on{background:var(--gr);box-shadow:0 4px 12px -5px rgba(15,118,110,.6)}
+.icon{transition:transform .12s ease,background .18s}.icon:active{transform:scale(.9);background:var(--okb)}
+input:focus,select:focus{outline:0;border-color:var(--g);box-shadow:0 0 0 3px rgba(20,184,166,.22)}
+nav{background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 -6px 24px -12px rgba(16,35,31,.2);border-top-color:transparent}
+nav button{position:relative;transition:color .18s}nav button svg{transition:transform .2s ease}nav button.on svg{transform:translateY(-2px) scale(1.1)}
+nav button.on::before{content:'';position:absolute;top:0;width:26px;height:3px;border-radius:0 0 4px 4px;background:var(--gr)}
+.big{letter-spacing:-.5px}
+.hubi{border-radius:20px;box-shadow:var(--sh);border-color:transparent;transition:transform .15s ease,box-shadow .18s}.hubi:active{transform:scale(.97)}
+h1{letter-spacing:-.3px}
+.bar i,.hbar i{transition:width .7s cubic-bezier(.22,1,.36,1)}
+main>*{animation:pgIn .38s cubic-bezier(.22,1,.36,1) both}
+main>*:nth-child(2){animation-delay:.04s}main>*:nth-child(3){animation-delay:.08s}main>*:nth-child(4){animation-delay:.12s}main>*:nth-child(5){animation-delay:.16s}main>*:nth-child(6){animation-delay:.2s}main>*:nth-child(n+7){animation-delay:.24s}
+@keyframes pgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ring circle:nth-child(2){animation:ringDraw 1s cubic-bezier(.22,1,.36,1) both}@keyframes ringDraw{from{stroke-dashoffset:280}to{stroke-dashoffset:0}}
+.ring.pulse{animation:rPulse .6s ease}@keyframes rPulse{0%{transform:scale(1)}40%{transform:scale(1.07)}100%{transform:scale(1)}}
+.it.flash{animation:itFlash 1.4s ease}@keyframes itFlash{0%{background:rgba(20,184,166,.28);transform:translateX(6px)}30%{transform:none}100%{background:transparent}}
+#sheet{animation:shFade .2s ease}#sheet .in{animation:shUp .3s cubic-bezier(.22,1,.36,1)}
+@keyframes shFade{from{opacity:0}to{opacity:1}}@keyframes shUp{from{transform:translateY(40px);opacity:.6}to{transform:none;opacity:1}}
+#toast{transition:transform .28s cubic-bezier(.22,1,.36,1),opacity .2s}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.confetti i{position:absolute;top:-30px;font-style:normal;font-size:24px;animation:cfFall 1.9s cubic-bezier(.3,.6,.4,1) forwards}
+@keyframes cfFall{to{transform:translateY(105vh) rotate(var(--r));opacity:.2}}
+@media(prefers-reduced-motion:reduce){main>*,.ring circle:nth-child(2),.ring.pulse,.it.flash,#sheet,#sheet .in,.confetti i{animation:none!important}.card,.btn,.chip,.icon,.hubi,nav button svg,.bar i,.hbar i{transition:none!important}.confetti{display:none}}
+.card:has(.sum){background:linear-gradient(160deg,var(--c) 35%,#dff7f1);box-shadow:0 2px 4px rgba(16,35,31,.05),0 18px 40px -16px rgba(15,118,110,.35)}
+.card:has(.sum) .big{background:var(--gr);-webkit-background-clip:text;background-clip:text;color:transparent}
+.meal .icon{background:var(--gr);color:#fff;border:0;box-shadow:0 4px 10px -4px rgba(15,118,110,.6)}
+.meal h3{letter-spacing:-.2px}.strk{background:linear-gradient(90deg,#fff7ed,var(--c) 70%)}
+.res{transition:background .15s}.res:active{background:var(--okb)}
