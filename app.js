@@ -26,9 +26,9 @@ function dateLabel(d){const t=today();if(d===t)return'النهارده';const y=
 function shift(n){const x=new Date(state.date+'T12:00:00');x.setDate(x.getDate()+n);const k=dkey(x);if(k>today())return;state.date=k;render()}
 const ICONS={day:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',add:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',weight:'<path d="M3 17l6-6 4 4 8-9"/><path d="M15 6h6v6"/>',set:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>'};
 const TABS=[['day','اليوم'],['add','أضف'],['weight','الوزن'],['set','إعدادات'],['more','المزيد']];
-function tabs(){$('#tabs').innerHTML=TABS.map(([k,n])=>`<button class="${state.tab===k?'on':''}" data-t="${k}"><svg viewBox="0 0 24 24">${ICONS[k]}</svg>${n}</button>`).join('');
+function tabs(){$('#tabs').innerHTML=(window.TABX?TABX(TABS):TABS).map(([k,n])=>`<button class="${state.tab===k?'on':''}" data-t="${k}"><svg viewBox="0 0 24 24">${ICONS[k]}</svg>${n}</button>`).join('');
  $('#tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.tab=b.dataset.t;render();scrollTo(0,0)})}
-function render(){SXD();tabs();({day:vDay,add:vAdd,weight:vWeight,set:vSet,more:vMore})[state.tab]()}
+function render(){SXD();tabs();({day:vDay,add:vAdd,weight:vWeight,set:vSet,more:vMore,...(window.TABV||{})})[state.tab]()}
 function ring(pct,over){const r=44,c=2*Math.PI*r,p=Math.min(1,pct);return `<svg class="ring" width="110" height="110" viewBox="0 0 110 110"><circle cx="55" cy="55" r="${r}" fill="none" stroke="#e2e9e6" stroke-width="11"/><circle cx="55" cy="55" r="${r}" fill="none" stroke="${over?'#dc2626':'#0f766e'}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${c*p} ${c}" transform="rotate(-90 55 55)"/></svg>`}
 function vDay(){const t=totals(state.date),g=S.goal,rem=g-t.k;
  let h=`<h1>سعراتي</h1><div class="dn"><button class="icon" id="pv" aria-label="اليوم اللي قبله">›</button><b>${dateLabel(state.date)}</b><button class="icon" id="nx" aria-label="اليوم اللي بعده">‹</button></div>`;
