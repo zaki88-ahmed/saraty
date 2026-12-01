@@ -8,7 +8,7 @@ function bar(msg,withUndo){let b=document.getElementById('rstbar');if(!b){b=docu
  b.innerHTML='';const s=document.createElement('span');s.textContent=msg;b.appendChild(s);
  if(withUndo){const u=document.createElement('button');u.textContent=L('تراجع','Undo');u.onclick=doUndo;b.appendChild(u)}
  b.className='show';clearTimeout(tm);tm=setTimeout(()=>{b.className='';undo=null},6000)}
-function doUndo(){if(!undo)return;S.log[undo.d]=undo.items;undo=null;save();render();bar(L('رجعنا الأكلات','Entries restored'),false)}
+function doUndo(){if(!undo)return;S.log[undo.d]=undo.items.concat(S.log[undo.d]||[]);undo=null;save();render();bar(L('رجعنا الأكلات','Entries restored'),false)}
 function reset(){const d=state.date,items=(S.log[d]||[]).slice();if(!items.length)return;
  if(!confirm(L('تمسح كل أكلات اليوم ده؟ تقدر تتراجع لمدة ٦ ثواني.','Clear all food logged for this day? You can undo for 6 seconds.')))return;
  undo={d:d,items:items};delete S.log[d];save();render();bar(L('اتمسح اليوم','Day cleared'),true)}
