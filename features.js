@@ -111,18 +111,28 @@ function wCard(){const pj=projection();let msg='';
  return `<div class="card"><b>🎯 ${X('هدف الوزن','Weight goal')}</b><div class="row" style="margin-top:8px"><input id="wgt" type="number" step="0.1" inputmode="decimal" placeholder="${X('الوزن المستهدف (كجم)','Target weight (kg)')}" value="${S.wg?S.wg.t:''}"><button class="btn sm" id="wgs">${X('احفظ','Save')}</button></div>${msg?`<div class="msg" style="margin-top:10px">${msg}</div>`:''}${S.wg?`<button class="btn red sm" id="wgc" style="margin-top:6px">${X('امسح الهدف','Remove goal')}</button>`:''}<div class="small" style="margin-top:6px">${X('التاريخ تقدير مش ضمان. الوزن بيتغير بالتعب والمية والملح.','The date is an estimate, not a promise. Weight moves with water, salt and sleep.')}</div></div>`}
 function bindW(){const s=$('#wgs');if(!s)return;s.onclick=()=>{const v=parseFloat($('#wgt').value);if(!(v>20&&v<400)){alert(X('اكتب وزن مستهدف صحيح بالكيلو','Enter a valid target weight in kg'));return}S.wg={t:Math.round(v*10)/10};save();vWeight()};const c=$('#wgc');if(c)c.onclick=()=>{S.wg=null;save();vWeight()}}
 /* ---------- 13. backup and restore ---------- */
+const EXTRA=['ram','nudge','diet','wid','steps','mood','hm','flex','fast','chal','ask'];
 const KNOWN=['goal','profile','log','weights','recent','custom','fav','plan','checked','water','wcup','badges','rem','wg','lastBackup','plans'];
 function backupObj(){S.lastBackup=Date.now();save();return{app:'saraty',v:2,exported:new Date().toISOString(),data:S}}
 function bdate(){return dkey(new Date())}
 async function exportFile(){const txt=JSON.stringify(backupObj());const name='saraty-backup-'+bdate()+'.json';const f=new File([txt],name,{type:'application/json'});
  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});toast(X('اتحفظت النسخة','Backup saved'));return}}catch(e){if(e&&e.name==='AbortError')return}
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove();toast(X('اتنزّلت النسخة','Backup downloaded'))}
-function parseBackup(txt){let o;try{o=JSON.parse(txt)}catch(e){return{err:X('الملف مش نسخة سعراتي صالحة (مش JSON).','Not a valid Saraty backup (not JSON).')}}
- const d=o&&o.app==='saraty'&&o.data?o.data:o;if(!d||typeof d!=='object'||Array.isArray(d)||typeof d.log!=='object'||d.log===null)return{err:X('الملف مش نسخة سعراتي صالحة.','This is not a valid Saraty backup.')};
- const c={};KNOWN.forEach(k=>{if(d[k]!==undefined)c[k]=d[k]});const log={};
- Object.keys(c.log).forEach(day=>{if(/^\d{4}-\d{2}-\d{2}$/.test(day)&&Array.isArray(c.log[day])){const a=c.log[day].filter(i=>i&&typeof i==='object'&&isFinite(i.k)&&isFinite(i.q)&&typeof i.n==='string');if(a.length)log[day]=a}});c.log=log;
- c.weights=Array.isArray(c.weights)?c.weights.filter(e=>e&&/^\d{4}-\d{2}-\d{2}$/.test(e.d)&&isFinite(e.v)):[];c.custom=Array.isArray(c.custom)?c.custom.filter(f=>f&&typeof f.n==='string'&&isFinite(f.k)):[];
- ['recent','fav'].forEach(k=>{c[k]=Array.isArray(c[k])?c[k].filter(x=>isFinite(x)):[]});if(typeof c.water!=='object'||!c.water)c.water={};
+function parseBackup(txt){let o;const NOP=['__proto__','constructor','prototype'];try{o=JSON.parse(txt,(k,v)=>NOP.includes(k)?undefined:v)}catch(e){return{err:X('الملف مش نسخة سعراتي صالحة (مش JSON).','Not a valid Saraty backup (not JSON).')}}
+ const d=o&&o.app==='saraty'&&o.data?o.data:o;if(!d||typeof d!=='object'||Array.isArray(d)||typeof d.log!=='object'||d.log===null||Array.isArray(d.log))return{err:X('الملف مش نسخة سعراتي صالحة.','This is not a valid Saraty backup.')};
+ const c={},td=dkey(new Date()),DR=/^\d{4}-\d{2}-\d{2}$/,num=(v,lo,hi,df)=>{v=+v;return(v===v&&isFinite(v)&&v>=lo&&v<=hi)?v:df},str=(v,n)=>String(v==null?'':v).slice(0,n),isO=v=>v&&typeof v==='object'&&!Array.isArray(v);
+ KNOWN.forEach(k=>{if(d[k]!==undefined)c[k]=d[k]});const log={};
+ Object.keys(c.log).forEach(day=>{if(DR.test(day)&&day<=td&&Array.isArray(c.log[day])){const a=c.log[day].filter(i=>i&&typeof i==='object'&&isFinite(i.k)&&i.k>=0&&i.k<=20000&&isFinite(i.q)&&i.q>0&&i.q<=100&&typeof i.n==='string').slice(0,300).map(i=>{const o={id:i.id,n:str(i.n,80),s:str(i.s,60),k:+i.k,p:num(i.p,0,2000,0),cb:num(i.cb,0,2000,0),f:num(i.f,0,2000,0),q:+i.q,m:['b','l','d','s'].includes(i.m)?i.m:'s'};if(typeof i.na==='string')o.na=str(i.na,80);if(typeof i.sa==='string')o.sa=str(i.sa,60);if(i.t!=null)o.t=num(i.t,0,4e12,0);return o});if(a.length)log[day]=a}});c.log=log;
+ const wm={};(Array.isArray(c.weights)?c.weights:[]).forEach(e=>{if(e&&DR.test(e.d)&&e.d<=td&&isFinite(e.v)&&+e.v>=20&&+e.v<=400)wm[e.d]=Math.round(+e.v*10)/10});c.weights=Object.keys(wm).sort().map(d=>({d,v:wm[d]}));
+ c.custom=(Array.isArray(c.custom)?c.custom:[]).filter(f=>f&&typeof f.n==='string'&&f.n.trim()&&isFinite(f.k)&&f.k>=0&&f.k<=5000).slice(0,500).map(f=>({id:f.id,n:str(f.n,60),a:'',c:'My foods',s:str(f.s,40),k:Math.round(+f.k),p:num(f.p,0,500,0),cb:num(f.cb,0,500,0),f:num(f.f,0,500,0)}));
+ ['recent','fav'].forEach(k=>{c[k]=Array.isArray(c[k])?c[k].filter(x=>isFinite(x)).slice(0,500):[]});
+ const w={};if(isO(c.water))Object.keys(c.water).forEach(k=>{if(DR.test(k)&&k<=td){const n=Math.round(num(c.water[k],0,30,0));if(n)w[k]=n}});c.water=w;
+ c.goal=num(c.goal,500,10000,0);c.wcup=Math.round(num(c.wcup,1,30,8));
+ c.wg=isO(c.wg)&&num(c.wg.t,20,400,0)?{t:+c.wg.t}:null;
+ const P=c.profile;c.profile=isO(P)&&num(P.a,10,120,0)&&num(P.h,100,250,0)&&num(P.w,20,400,0)?{sex:P.sex==='f'?'f':'m',a:+P.a,h:+P.h,w:+P.w,act:[1.2,1.375,1.55,1.725].includes(+P.act)?+P.act:1.375,goal:['lose','keep','gain'].includes(P.goal)?P.goal:'lose'}:null;
+ ['badges','rem','checked','plans'].forEach(k=>{if(!isO(c[k]))delete c[k]});c.lastBackup=num(c.lastBackup,0,4e12,0);
+ EXTRA.forEach(k=>{if(isO(d[k]))c[k]=d[k]});
+ {const pl={};if(isO(c.plan))Object.keys(c.plan).forEach(d=>{if(!DR.test(d)||d<td)return;const o=c.plan[d];if(!isO(o))return;const r={};['b','l','d','s'].forEach(m=>{if(Array.isArray(o[m])){const a=o[m].filter(x=>x&&isFinite(x.id)).slice(0,50).map(x=>({id:+x.id,q:num(x.q,.5,20,1)}));if(a.length)r[m]=a}});if(Object.keys(r).length)pl[d]=r});c.plan=pl}
  return{c,days:Object.keys(log).length,items:Object.values(log).reduce((a,x)=>a+x.length,0),w:c.weights.length,cu:c.custom.length,when:o.exported||null}}
 function applyBackup(p,mode){localStorage.setItem('saraty.prev',JSON.stringify(S));const b=p.c;
  if(mode==='replace'){const n=Object.assign({goal:0,profile:null,log:{},weights:[],recent:[],custom:[],fav:[],plan:{},checked:{}},b);S=n;S.lastBackup=S.lastBackup||0}
