@@ -80,3 +80,5 @@ nav button{font-size:11px}
 @media(prefers-reduced-motion:reduce){.mb,.mb.mpop{transition:none;animation:none}}
 .flexc{border-inline-start:4px solid #0f766e;cursor:pointer;animation:dIn .3s ease both}
 @media(prefers-reduced-motion:reduce){.flexc{animation:none}}
+.hg{margin:16px 4px 6px;font-size:15px;color:var(--mut,#64748b)}.hd summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-items:center}.hd summary::-webkit-details-marker{display:none}.hd summary::after{content:'›';margin-inline-start:auto;transition:transform .2s}.hd[open] summary::after{transform:rotate(90deg)}.hd p{margin:8px 0;line-height:1.7}.hd[open]{animation:dIn .25s ease both}
+@media(prefers-reduced-motion:reduce){.hd[open],.hd summary::after{animation:none;transition:none}}
