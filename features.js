@@ -196,11 +196,11 @@ function vRem(){const R=S.rem,ok='Notification'in window,perm=ok?Notification.pe
 /* ---------- More hub ---------- */
 const HUB=[['plans','🗓️',['خطط أكل أسبوعية','Weekly meal plans'],['حسب هدفك: تخسيس أو تثبيت أو زيادة','Matched to lose, maintain or gain']],['recipes','👩‍🍳',['وصفات مصرية','Egyptian recipes'],['بسعرات الفرد محسوبة','Macros per serving']],['compare','⚖️',['قارن أكلتين','Compare foods'],['كشري ولا فتة؟','Koshari or fatta?']],['rests','🍔',['منيو مطاعم','Restaurant menus'],['سعرات تقديرية','Estimated calories']],
  ['report','📊',['تقرير الأسبوع','Weekly report'],['متوسطات والتزام','Averages and adherence']],['badges','🏅',['إنجازات','Streaks & badges'],['ستريك وأوسمة','Keep your streak']],['rem','🔔',['تذكيرات','Reminders'],['وجبات ومية ووزن','Meals, water, weigh-in']],['backup','💾',['نسخة احتياطية','Backup & restore'],['صدّر واستعد بياناتك','Export and restore your data']]];
-function vMore(){const sub=state.sub;const fn={plans:vPlans,recipes:vRecipes,compare:vCompare,rests:vRests,report:vReport,badges:vBadges,rem:vRem,backup:vBackup}[sub];
+function vMore(){const sub=state.sub;const fn={plans:vPlans,recipes:vRecipes,compare:vCompare,rests:vRests,report:vReport,badges:vBadges,rem:vRem,backup:vBackup,...(window.SUBV||{})}[sub];
  if(fn){$('#app').innerHTML=`<button class="btn ghost sm" id="mb">${AR?'›':'‹'} ${X('رجوع','Back')}</button><div id="sub"></div>`;$('#mb').onclick=()=>{state.sub=null;render();scrollTo(0,0)};fn();return}
- $('#app').innerHTML=`<h1>${X('المزيد','More')}</h1><div class="hub">${HUB.map(h=>`<button class="hubi" data-h="${h[0]}"><span class="hi">${h[1]}</span><b>${X(h[2][0],h[2][1])}</b><small>${X(h[3][0],h[3][1])}</small></button>`).join('')}</div>`;
+ $('#app').innerHTML=`<h1>${X('المزيد','More')}</h1><div class="hub">${HUB.concat(window.HUBX||[]).map(h=>`<button class="hubi" data-h="${h[0]}"><span class="hi">${h[1]}</span><b>${X(h[2][0],h[2][1])}</b><small>${X(h[3][0],h[3][1])}</small></button>`).join('')}</div>`;
  document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{state.sub=b.dataset.h;render();scrollTo(0,0)})}
 /* ---------- day extras ---------- */
-function dayExtras(){SXD();const c=checkBadges();return missedBanner()+backupBanner()+streakCard(c)+waterCard()}
-function bindDayExtras(){bindWater();bindBanner();const s=$('#stk');if(s)s.onclick=()=>{state.tab='more';state.sub='badges';render()}}
-function initExtras(){SXD();initPersist();scheduleRem();setTimeout(checkMissed,800)}
+function dayExtras(){SXD();const c=checkBadges();return missedBanner()+backupBanner()+streakCard(c)+waterCard()+(window.DX||[]).map(f=>{try{return f()}catch(e){return''}}).join('')}
+function bindDayExtras(){bindWater();bindBanner();(window.DXB||[]).forEach(f=>{try{f()}catch(e){}});const s=$('#stk');if(s)s.onclick=()=>{state.tab='more';state.sub='badges';render()}}
+function initExtras(){SXD();(window.INIT||[]).forEach(f=>{try{f()}catch(e){}});initPersist();scheduleRem();setTimeout(checkMissed,800)}
