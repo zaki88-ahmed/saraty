@@ -12,7 +12,7 @@ function view(){const host=$('#sub')||$('#app'),h=HS(),t=tg(),d=state.date,o=day
  const opt=(a,sel)=>a.map(x=>`<option value="${x[0]}"${x[0]===sel?' selected':''}>${x[1]}</option>`).join('');
  let s=`<h1>${X('وضع الصحة','Health focus')}</h1><p class="sub">${X('ألياف وصوديوم وسكريات يوم بيوم','Fibre, sodium and sugars, day by day')}</p>`;
  s+=`<div class="card"><div class="row"><div><b>${X('شغّل وضع الصحة','Turn on health focus')}</b><div class="small">${X('بيظهر كارت صغير في النهارده','Adds a small card to Today')}</div></div><button class="btn sm ${h.on?'':'ghost'}" id="hon">${h.on?X('شغّال','On'):X('شغّله','Turn on')}</button></div>
- <label class="small" style="margin-top:8px;display:block">${X('الهدف','Preset')}</label><select id="hc">${opt([['general',X('عام','General healthy eating')],['bp',X('ضغط أو قلب (صوديوم أقل)','Blood pressure / heart (less sodium)')],['diabetes',X('سكر (سكريات وكربوهيدرات أقل)','Diabetes (fewer sugars, carbs per meal)')]],h.cond)}</select></div>`;
+ <label class="small" style="margin-top:8px;display:block">${X('الهدف','Preset')}</label><select id="hc">${opt([['general',X('عام','General healthy eating')],['bp',X('صوديوم أقل','Lower sodium')],['diabetes',X('سكر وكارب أقل','Lower sugar and carbs')]],h.cond)}</select></div>`;
  s+=`<div class="card"><b>${dateLabel(d)}</b>${bar(L.f,o.f,t.f,'g',false)}${bar(L.n,o.n,t.n,'mg',true)}${bar(L.s,o.s,t.s,'g',true)}`;
  if(o.miss)s+=`<div class="small">${X('مش محسوب: '+nu(o.miss)+' أكلة من غير بيانات (مخصصة أو باركود أو صورة).',nu(o.miss)+' item(s) without data are not counted (custom, scanned or photo).')}</div>`;
  const top=(k)=>o.items.slice().sort((a,b)=>b[k]-a[k]).filter(x=>x[k]>0).slice(0,2).map(x=>esc(x.x.n)+' ('+nu(Math.round(x[k]))+')').join('، ');
